@@ -47,6 +47,19 @@ elif [ -e "$SUBAGENTS_LINK" ]; then
 fi
 ln -s "$SUBAGENTS_SOURCE" "$SUBAGENTS_LINK"
 
+ASK_USER_CONFIG_SOURCE="$EXPECTED_DIR/config/rpiv-ask-user-question/config.json"
+ASK_USER_CONFIG_LINK="$HOME/.config/rpiv-ask-user-question/config.json"
+
+mkdir -p "$(dirname "$ASK_USER_CONFIG_LINK")"
+if [ -L "$ASK_USER_CONFIG_LINK" ]; then
+  rm "$ASK_USER_CONFIG_LINK"
+elif [ -e "$ASK_USER_CONFIG_LINK" ]; then
+  echo "Error: ask_user_question config exists and is not a symlink: $ASK_USER_CONFIG_LINK" >&2
+  echo "Merge its settings into $ASK_USER_CONFIG_SOURCE, remove it, then rerun ./setup.sh." >&2
+  exit 1
+fi
+ln -s "$ASK_USER_CONFIG_SOURCE" "$ASK_USER_CONFIG_LINK"
+
 node -e '
   const fs = require("node:fs");
   const path = require("node:path");

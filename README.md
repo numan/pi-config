@@ -34,7 +34,8 @@ PI_REPOS_DIR="$HOME/code" ./setup.sh
 
 Add provider credentials through Pi's normal authentication flow or
 `~/.pi/agent/auth.json`, then restart Pi. `setup.sh` treats the tracked
-`settings.json` as the source of truth, verifies local package paths, and runs
+`settings.json` as the source of truth, verifies local package paths, links the
+tracked `ask_user_question` config into `~/.config`, and runs
 `pi update --extensions`; it does not maintain a second embedded settings file.
 
 To update:
@@ -136,6 +137,13 @@ roles use Claude Fable 5.2, Opus 5.5, Sonnet 5.5, or Haiku 5.5 through
 `claude-bridge` with role-specific thinking levels; see
 [the routing contract](docs/agents.md#execution-contract). `models.json` holds
 local model providers and overrides and is currently empty, as is MCP.
+
+`npm:@juicesharp/rpiv-ask-user-question` reads its settings only from
+`~/.config/rpiv-ask-user-question/config.json`. The tracked copy is
+`config/rpiv-ask-user-question/config.json`, and `setup.sh` links it into place.
+It replaces the package's four built-in prompt guidelines with one. If a regular
+file already exists at the `~/.config` path, `setup.sh` stops instead of
+replacing it.
 
 ## Validation
 

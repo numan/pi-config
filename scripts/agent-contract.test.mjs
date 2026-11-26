@@ -192,24 +192,41 @@ test("setup and README treat settings.json as the package source of truth", () =
   }
 });
 
+const askUserConfig = "config/rpiv-ask-user-question/config.json";
+
+// A checkout as setup.sh expects it, in a throwaway HOME with a stub `pi`.
+function createSetupHome(context, reposDirName) {
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), "pi-config-setup-"));
+  context.after(() => fs.rmSync(home, { recursive: true, force: true }));
+
+  const agentDir = path.join(home, ".pi", "agent");
+  const binDir = path.join(home, "bin");
+  const packageSource = path.join(home, reposDirName, "pi-interactive-subagents");
+  fs.mkdirSync(agentDir, { recursive: true });
+  fs.mkdirSync(binDir);
+  fs.mkdirSync(packageSource, { recursive: true });
+  fs.cpSync(path.join(root, "setup.sh"), path.join(agentDir, "setup.sh"));
+  fs.cpSync(path.join(root, "config"), path.join(agentDir, "config"), { recursive: true });
+  fs.writeFileSync(path.join(agentDir, "settings.json"), read("settings.json"));
+  fs.writeFileSync(path.join(binDir, "pi"), "#!/usr/bin/env bash\n", { mode: 0o755 });
+
+  return {
+    home,
+    agentDir,
+    binDir,
+    packageSource,
+    env: { ...process.env, HOME: home, PATH: `${binDir}:${process.env.PATH}` },
+  };
+}
+
 for (const [platform, reposName] of [
   ["Darwin", "Repos"],
   ["Linux", "repos"],
 ]) {
   test(`setup bridges ${reposName} on ${platform} to the stable package path`, (context) => {
-    const home = fs.mkdtempSync(path.join(os.tmpdir(), "pi-config-setup-"));
-    context.after(() => fs.rmSync(home, { recursive: true, force: true }));
-
-    const agentDir = path.join(home, ".pi", "agent");
-    const binDir = path.join(home, "bin");
+    const { home, agentDir, binDir, packageSource, env } = createSetupHome(context, reposName);
     const callsPath = path.join(home, "pi-calls.txt");
-    const packageSource = path.join(home, reposName, "pi-interactive-subagents");
     const packageLink = path.join(home, ".pi", "local-packages", "pi-interactive-subagents");
-    fs.mkdirSync(agentDir, { recursive: true });
-    fs.mkdirSync(binDir);
-    fs.mkdirSync(packageSource, { recursive: true });
-    fs.cpSync(path.join(root, "setup.sh"), path.join(agentDir, "setup.sh"));
-    fs.writeFileSync(path.join(agentDir, "settings.json"), read("settings.json"));
     fs.writeFileSync(path.join(binDir, "uname"), `#!/usr/bin/env bash\necho ${platform}\n`, {
       mode: 0o755,
     });
@@ -219,10 +236,7 @@ for (const [platform, reposName] of [
       { mode: 0o755 },
     );
 
-    execFileSync("bash", [path.join(agentDir, "setup.sh")], {
-      cwd: agentDir,
-      env: { ...process.env, HOME: home, PATH: `${binDir}:${process.env.PATH}` },
-    });
+    execFileSync("bash", [path.join(agentDir, "setup.sh")], { cwd: agentDir, env });
 
     assert.equal(fs.realpathSync(packageLink), fs.realpathSync(packageSource));
     assert.equal(fs.readFileSync(callsPath, "utf8").trim(), "update --extensions");
@@ -230,30 +244,56 @@ for (const [platform, reposName] of [
 }
 
 test("setup accepts a custom repository directory", (context) => {
-  const home = fs.mkdtempSync(path.join(os.tmpdir(), "pi-config-setup-"));
-  context.after(() => fs.rmSync(home, { recursive: true, force: true }));
-
-  const agentDir = path.join(home, ".pi", "agent");
-  const binDir = path.join(home, "bin");
-  const reposDir = path.join(home, "code");
-  const packageSource = path.join(reposDir, "pi-interactive-subagents");
+  const { home, agentDir, packageSource, env } = createSetupHome(context, "code");
   const packageLink = path.join(home, ".pi", "local-packages", "pi-interactive-subagents");
-  fs.mkdirSync(agentDir, { recursive: true });
-  fs.mkdirSync(binDir);
-  fs.mkdirSync(packageSource, { recursive: true });
-  fs.cpSync(path.join(root, "setup.sh"), path.join(agentDir, "setup.sh"));
-  fs.writeFileSync(path.join(agentDir, "settings.json"), read("settings.json"));
-  fs.writeFileSync(path.join(binDir, "pi"), "#!/usr/bin/env bash\n", { mode: 0o755 });
 
   execFileSync("bash", [path.join(agentDir, "setup.sh")], {
     cwd: agentDir,
-    env: {
-      ...process.env,
-      HOME: home,
-      PATH: `${binDir}:${process.env.PATH}`,
-      PI_REPOS_DIR: reposDir,
-    },
+    env: { ...env, PI_REPOS_DIR: path.join(home, "code") },
   });
 
   assert.equal(fs.realpathSync(packageLink), fs.realpathSync(packageSource));
+});
+
+test("the tracked ask_user_question config overrides the prompt guidelines", () => {
+  const guidelines = JSON.parse(read(askUserConfig)).guidance?.promptGuidelines;
+
+  assert.ok(
+    Array.isArray(guidelines) &&
+      guidelines.length > 0 &&
+      guidelines.every((guideline) => typeof guideline === "string" && guideline.length > 0),
+    `${askUserConfig} must list non-empty guideline strings; the package silently uses its built-in guidelines otherwise`,
+  );
+});
+
+test("setup links the tracked ask_user_question config into ~/.config", (context) => {
+  const { home, agentDir, env } = createSetupHome(context, "code");
+
+  execFileSync("bash", [path.join(agentDir, "setup.sh")], {
+    cwd: agentDir,
+    env: { ...env, PI_REPOS_DIR: path.join(home, "code") },
+  });
+
+  assert.equal(
+    fs.realpathSync(path.join(home, ".config", "rpiv-ask-user-question", "config.json")),
+    fs.realpathSync(path.join(agentDir, askUserConfig)),
+  );
+});
+
+test("setup does not replace an existing ask_user_question config file", (context) => {
+  const { home, agentDir, env } = createSetupHome(context, "code");
+  const existing = path.join(home, ".config", "rpiv-ask-user-question", "config.json");
+  fs.mkdirSync(path.dirname(existing), { recursive: true });
+  fs.writeFileSync(existing, '{"collapseKey":"alt+o"}\n');
+
+  assert.throws(
+    () =>
+      execFileSync("bash", [path.join(agentDir, "setup.sh")], {
+        cwd: agentDir,
+        env: { ...env, PI_REPOS_DIR: path.join(home, "code") },
+        stdio: "pipe",
+      }),
+    (error) => /not a symlink/.test(String(error.stderr)),
+  );
+  assert.equal(fs.readFileSync(existing, "utf8"), '{"collapseKey":"alt+o"}\n');
 });

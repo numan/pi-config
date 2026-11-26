@@ -1,0 +1,7 @@
+{
+  "guidance": {
+    "promptGuidelines": [
+      "Group all clarifying questions into one ask_user_question call instead of asking back-to-back."
+    ]
+  }
+}

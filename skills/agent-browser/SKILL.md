@@ -26,6 +26,20 @@ The CLI serves skill content that always matches the installed version,
 so instructions never go stale. The content in this stub cannot change
 between releases, which is why it just points at `skills get core`.
 
+## Authenticated testing
+
+When browser testing requires authentication:
+
+1. Check for a `.testing-credentials` file at the repository root, including
+   when you work inside a service directory.
+2. Confirm that the task or project instructions explicitly authorize its use
+   for this task and environment. If authorization is missing, ask for it
+   rather than silently skipping browser checks.
+3. Verify that version control ignores the file.
+4. Attempt login and verify an authenticated page before reporting
+   authentication as a blocker. A login screen alone is not a blocker.
+5. If login fails, report the attempted environment and the sanitized failure.
+
 ## Specialized skills
 
 Load a specialized skill when the task falls outside browser web pages:

@@ -40,8 +40,9 @@ Read supplied scout context, project instructions, relevant source and tests,
 and any existing specification. Discover repository facts instead of asking the
 user to describe their codebase.
 
-Apply the global delegation rule to substantial independent investigations;
-reuse supplied evidence and keep small or tightly coupled checks local:
+Apply the `subagent` tool's delegation guidance to substantial independent
+investigations; reuse supplied evidence and keep small or tightly coupled checks
+local:
 
 - use `scout` for focused codebase behavior
 - use `researcher` for external or current primary-source evidence

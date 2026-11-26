@@ -30,8 +30,8 @@ results. Finish with `subagent_done({summary})`, not a preceding final answer.
    branch, starting HEAD, and pre-existing worktree changes. Default review base
    to starting HEAD; record a different base before approval when the request
    includes pre-existing branch changes. Inspect relevant surrounding code regardless.
-2. Apply the global delegation rule for substantial independent investigations.
-   Gather coupled facts directly. Read all required results and artifacts.
+2. Apply the `subagent` tool's delegation guidance for substantial independent
+   investigations. Gather coupled facts directly. Read all required results and artifacts.
 3. Spawn interactive `planner` with the request, constraints, evidence, target
    plan path, and completion contract. Require a validated, worker-ready plan and
    proposed todo breakdown. Resolve routine choices autonomously and clarify

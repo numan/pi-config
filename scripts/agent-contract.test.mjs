@@ -38,7 +38,7 @@ test("accepts the runtime-controlling agent contract", () => {
 
 test("accepts each current claude-bridge agent model", () => {
   for (const model of [
-    "claude-bridge/claude-fable-5-1",
+    "claude-bridge/claude-fable-5-2",
     "claude-bridge/claude-sonnet-5-5",
     "claude-bridge/claude-haiku-5-5",
   ]) {

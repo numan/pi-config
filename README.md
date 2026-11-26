@@ -132,8 +132,8 @@ extension commands include `/todos` and `/cost`.
 | `npm:pi-claude-bridge` | Claude models through Claude Code and the Claude subscription |
 
 The default model is `claude-bridge/claude-opus-5-5` at high thinking. Agent
-roles use Claude Opus 5.5, Sonnet 5.5, or Haiku 5.5 through `claude-bridge` with
-role-specific thinking levels; see
+roles use Claude Fable 5.2, Opus 5.5, Sonnet 5.5, or Haiku 5.5 through
+`claude-bridge` with role-specific thinking levels; see
 [the routing contract](docs/agents.md#execution-contract). `models.json` holds
 local model providers and overrides and is currently empty, as is MCP.
 

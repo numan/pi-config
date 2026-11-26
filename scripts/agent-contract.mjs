@@ -43,7 +43,7 @@ const knownTools = new Set([
 ]);
 
 const agentModels = new Set([
-  "claude-bridge/claude-fable-5-1",
+  "claude-bridge/claude-fable-5-2",
   "claude-bridge/claude-opus-5-5",
   "claude-bridge/claude-sonnet-5-5",
   "claude-bridge/claude-haiku-5-5",

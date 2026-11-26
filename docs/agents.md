@@ -38,16 +38,19 @@ the judgment a role needs, following Anthropic's
 Use `claude-bridge/...` ids, not `anthropic/...`, so requests go through Claude
 Code and the Claude subscription:
 
-- `claude-bridge/claude-opus-5-5`: planner, code-quality, reviewer, and
-  security-auditor, where a subtle mistake is expensive
+- `claude-bridge/claude-fable-5-2`: planner and code-quality, whose
+  judgment-heavy choices of approach and refactor warrant the most capable
+  model
+- `claude-bridge/claude-opus-5-5`: reviewer and security-auditor, where a
+  subtle mistake is expensive
 - `claude-bridge/claude-sonnet-5-5`: worker, test-engineer, researcher,
   context-builder, visual-tester, and web-performance-auditor, which do
   well-scoped implementation, analysis, or coordination
 - `claude-bridge/claude-haiku-5-5`: scout, for fast read-only reconnaissance
 
-The validator also accepts `claude-bridge/claude-fable-5-1`. Promote an agent
-to Fable only when Opus at higher effort still falls short; it is the slowest
-model, uses the most plan quota, and may require Extra Usage on Pro plans.
+Promote another agent to Fable only when Opus at higher effort still falls
+short; it is the slowest model, uses the most plan quota, and may require Extra
+Usage on Pro plans.
 
 Thinking levels map to Claude effort levels. Current Claude models do not
 support `off` or `minimal`, so the validator rejects them:

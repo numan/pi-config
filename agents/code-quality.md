@@ -4,6 +4,7 @@ description: Reviews branch-touched code for high-value behavior-preserving simp
 model: claude-bridge/claude-fable-5-2
 thinking: high
 skills: code-simplifier
+available-skills: testing-strategy, code-reviewer, refactor-branch-changes, commit, write-todos
 tools: read, bash, write, edit, subagent, todo, ask_user_question, subagent_done, subagent_wait
 spawning: true
 system-prompt: append

@@ -1,5 +1,6 @@
 const allowedFields = new Set([
   "auto-exit",
+  "available-skills",
   "cli",
   "cwd",
   "deny-tools",
@@ -118,6 +119,14 @@ export function validateAgentMetadata({ metadata, fileName, skillNames }) {
   if (metadata.skills) {
     for (const skill of commaSeparated(metadata.skills)) {
       if (!skillNames.has(skill)) issues.push(`unknown skill: ${skill}`);
+    }
+  }
+
+  if (metadata["available-skills"] && metadata["available-skills"] !== "none") {
+    for (const skill of commaSeparated(metadata["available-skills"])) {
+      if (!skillNames.has(skill)) {
+        issues.push(`unknown available-skills entry: ${skill}`);
+      }
     }
   }
 

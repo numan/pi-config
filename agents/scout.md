@@ -2,6 +2,7 @@
 name: scout
 description: Performs focused read-only codebase reconnaissance and returns the files, behavior, conventions, tests, and risks needed for a specific task.
 tools: read, bash, write
+available-skills: github, testing-strategy, learn-branch, agent-browser, debugging-and-error-recovery
 model: claude-bridge/claude-haiku-5-5
 thinking: medium
 spawning: false

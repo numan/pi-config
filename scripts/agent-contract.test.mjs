@@ -50,6 +50,11 @@ test("accepts source_check for evidence-focused researchers", () => {
   assert.deepEqual(issues({ tools: "read, source_check" }), []);
 });
 
+test("accepts an available-skills list of known skills or none", () => {
+  assert.deepEqual(issues({ "available-skills": "code-reviewer" }), []);
+  assert.deepEqual(issues({ "available-skills": "none" }), []);
+});
+
 test("completion-aware agents expose explicit finish and wait actions", () => {
   for (const file of [
     "agents/context-builder.md",
@@ -81,6 +86,11 @@ for (const [name, overrides, expected] of [
   ["tool", { tools: "read, imaginary_tool" }, /unknown tools entry/],
   ["denied tool", { "deny-tools": "imaginary_tool" }, /unknown deny-tools entry/],
   ["skill", { skills: "missing-skill" }, /unknown skill/],
+  [
+    "available skill",
+    { "available-skills": "code-reviewer, missing-skill" },
+    /unknown available-skills entry: missing-skill/,
+  ],
   ["field", { typo_field: "value" }, /unknown frontmatter field/],
   ["singular skill", { skill: "code-reviewer", skills: "" }, /use plural skills/],
 ]) {

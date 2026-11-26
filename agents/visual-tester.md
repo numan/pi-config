@@ -5,6 +5,7 @@ tools: bash, read, write
 model: claude-bridge/claude-sonnet-5-5
 thinking: medium
 skills: agent-browser
+available-skills: none
 spawning: false
 auto-exit: true
 system-prompt: append

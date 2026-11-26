@@ -2,6 +2,7 @@
 name: worker
 description: Implements one well-scoped task, validates the changed behavior, updates its todo, and commits only when explicitly authorized.
 tools: read, bash, write, edit, todo
+available-skills: commit, testing-strategy, test-driven-development, agent-browser, frontend-ui-engineering, debugging-and-error-recovery, docs-writer, api-and-interface-design, github, create-github-pr, github-pr-summary
 model: claude-bridge/claude-sonnet-5-5
 thinking: high
 spawning: false

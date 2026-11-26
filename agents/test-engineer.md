@@ -3,6 +3,7 @@ name: test-engineer
 description: Analyzes test coverage or writes focused behavioral tests when the task explicitly authorizes edits; never implements product fixes.
 tools: read, bash, write, edit
 skills: test-driven-development
+available-skills: testing-strategy, debugging-and-error-recovery
 model: claude-bridge/claude-sonnet-5-5
 thinking: high
 spawning: false

@@ -1,6 +1,7 @@
 ---
 name: doubt-driven-development
 description: Apply fresh-context adversarial review to high-stakes, unfamiliar, security-sensitive, or difficult-to-reverse technical decisions.
+disable-model-invocation: true
 ---
 
 # Doubt-driven development

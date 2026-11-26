@@ -1,6 +1,7 @@
 ---
 name: observability-and-instrumentation
 description: Add or improve production logging, metrics, tracing, and alerting so behavior and failures are diagnosable.
+disable-model-invocation: true
 ---
 
 # Observability and Instrumentation

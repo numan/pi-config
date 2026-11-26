@@ -1,6 +1,7 @@
 ---
 name: idea-refine
 description: Expand, compare, and converge vague ideas before specification. Use for ideation, concept refinement, or early assumption stress-testing.
+disable-model-invocation: true
 ---
 
 # Refine an idea

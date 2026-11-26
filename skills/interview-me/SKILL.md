@@ -1,6 +1,7 @@
 ---
 name: interview-me
 description: Interview the user one question at a time when the underlying goal is materially unclear or they explicitly request an interview or grilling.
+disable-model-invocation: true
 ---
 
 # Interview Me

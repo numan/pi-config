@@ -1,6 +1,7 @@
 ---
 name: performance-optimization
 description: Measure and fix demonstrated application, loading, rendering, or Core Web Vital bottlenecks.
+disable-model-invocation: true
 ---
 
 # Performance Optimization

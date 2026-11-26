@@ -1,6 +1,7 @@
 ---
 name: ci-cd-and-automation
 description: Create or modify CI/CD pipelines, automated quality gates, CI test execution, and deployment workflows.
+disable-model-invocation: true
 ---
 
 # CI/CD and Automation

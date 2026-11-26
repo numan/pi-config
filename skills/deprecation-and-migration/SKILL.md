@@ -1,6 +1,7 @@
 ---
 name: deprecation-and-migration
 description: Plan and execute removal, deprecation, or consumer migration for an existing API, feature, or system.
+disable-model-invocation: true
 ---
 
 # Deprecation and Migration

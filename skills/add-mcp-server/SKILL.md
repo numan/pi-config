@@ -1,6 +1,7 @@
 ---
 name: add-mcp-server
 description: Configure a global or project-local MCP server in Pi. Use for adding, connecting, registering, or updating MCP configuration.
+disable-model-invocation: true
 ---
 
 # Add an MCP Server

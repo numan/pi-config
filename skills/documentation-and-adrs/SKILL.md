@@ -1,6 +1,7 @@
 ---
 name: documentation-and-adrs
 description: Record durable architecture decisions, public API changes, feature context, and operational knowledge for future maintainers.
+disable-model-invocation: true
 ---
 
 # Documentation and ADRs

@@ -1,6 +1,7 @@
 ---
 name: shipping-and-launch
 description: Prepare a production launch with release checks, monitoring, staged rollout, rollback triggers, and recovery steps.
+disable-model-invocation: true
 ---
 
 # Shipping and Launch

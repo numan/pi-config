@@ -24,7 +24,6 @@ const knownTools = new Set([
   "claude",
   "code_search",
   "edit",
-  "execute_command",
   "fetch_content",
   "get_search_content",
   "openai_image",

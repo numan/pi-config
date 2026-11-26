@@ -48,9 +48,11 @@ git pull
 ## Architecture
 
 - **Global policy:** `AGENTS.md` defines authorization, evidence, testing,
-  validation, context, and delegation boundaries.
+  validation, and context boundaries. Delegation guidance lives in the
+  `subagent` tool description, so only sessions that can spawn carry it.
 - **Named agents:** `agents/*.md` defines each role's model, thinking level,
-  tools, skills, spawning behavior, and completion contract.
+  tools, skills, spawning behavior, and completion contract. `available-skills`
+  limits the skills a role's system prompt lists.
 - **Visible subagents:** `pi-interactive-subagents` launches observable Pi
   sessions, with cmux integration when cmux is available.
 - **Durable work state:** the local todos extension stores file-backed tasks;
@@ -77,7 +79,10 @@ All role overrides in this repository are local:
 | `test-engineer` | Coverage analysis or test-only implementation |
 | `web-performance-auditor` | Source- or measurement-backed web performance audit |
 | `visual-tester` | General browser-based visual QA |
-| `autoresearch` | Bounded autonomous experiment batches |
+
+`researcher`, `context-builder`, `security-auditor`, and
+`web-performance-auditor` set `disable-model-invocation: true`.
+`subagents_list` omits them, and a prompt or agent can still spawn them by name.
 
 The installed subagent package also provides runtime tools and any additional
 package-owned roles visible through `subagents_list`.
@@ -88,6 +93,8 @@ The tracked skills cover planning, implementation, TDD and testing strategy,
 debugging, review, security, performance, observability, API/UI design,
 documentation, CI/CD, migration, GitHub, launch, and Pi configuration. Use
 `/skill:name` for direct invocation or let Pi load matching skills on demand.
+Rarely used skills set `disable-model-invocation: true`: Pi doesn't list them in
+the system prompt, and `/skill:name` still loads them.
 
 Tracked prompt templates:
 
@@ -107,9 +114,7 @@ extension commands include `/todos` and `/cost`.
 
 | Extension | Purpose |
 |---|---|
-| `extensions/cmux/` | cmux status, notifications, and session metadata |
 | `extensions/cost/` | `/cost` API-cost summary |
-| `extensions/execute-command/` | Agent-triggered commands and steering |
 | `extensions/todos/` | `/todos` TUI and the file-backed `todo` tool |
 
 ## Package configuration
@@ -124,14 +129,13 @@ extension commands include `/todos` and `/cost`.
 | `npm:pi-powerline-footer` | Footer status information |
 | `npm:@juicesharp/rpiv-ask-user-question` | Structured question UI |
 | `npm:@juicesharp/rpiv-btw` | Side-channel interaction support |
-| `npm:pi-better-openai` | OpenAI provider behavior customization |
 | `npm:pi-claude-bridge` | Claude models through Claude Code and the Claude subscription |
 
 The default model is `claude-bridge/claude-opus-5-5` at high thinking. Agent
 roles use Claude Opus 5.5, Sonnet 5.5, or Haiku 5.5 through `claude-bridge` with
 role-specific thinking levels; see
-[the routing contract](docs/agents.md#execution-contract). Local model providers
-and overrides live in `models.json`; MCP is currently empty.
+[the routing contract](docs/agents.md#execution-contract). `models.json` holds
+local model providers and overrides and is currently empty, as is MCP.
 
 ## Validation
 

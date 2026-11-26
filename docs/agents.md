@@ -18,7 +18,6 @@ engineering and authorization policy.
 | `visual-tester` | Read-only specialist | Exercise browser-visible UI behavior and report visual defects |
 | `web-performance-auditor` | Read-only specialist | Audit measured or potential browser performance problems |
 | `worker` | Implementer | Complete one scoped task and return validation evidence |
-| `autoresearch` | Implementer | Run a bounded batch of documented experiments |
 | `planner` | Orchestrator | Resolve material choices and write an implementation-ready plan |
 | `context-builder` | Orchestrator | Coordinate bounded evidence gathering and write one context artifact |
 | `code-quality` | Orchestrator | Propose and coordinate approved behavior-preserving simplifications |
@@ -26,6 +25,10 @@ engineering and authorization policy.
 “Read-only specialist” describes product-code behavior. Some specialists have
 `write` so they can produce a requested report artifact. Their role instructions
 limit that permission to the artifact.
+
+`researcher`, `context-builder`, `security-auditor`, and
+`web-performance-auditor` set `disable-model-invocation: true`.
+`subagents_list` omits them, and a prompt or agent can still spawn them by name.
 
 ## Execution contract
 
@@ -38,8 +41,8 @@ Code and the Claude subscription:
 - `claude-bridge/claude-opus-5-5`: planner, code-quality, reviewer, and
   security-auditor, where a subtle mistake is expensive
 - `claude-bridge/claude-sonnet-5-5`: worker, test-engineer, researcher,
-  context-builder, visual-tester, web-performance-auditor, and autoresearch,
-  which do well-scoped implementation, analysis, or coordination
+  context-builder, visual-tester, and web-performance-auditor, which do
+  well-scoped implementation, analysis, or coordination
 - `claude-bridge/claude-haiku-5-5`: scout, for fast read-only reconnaissance
 
 The validator also accepts `claude-bridge/claude-fable-5-1`. Promote an agent
@@ -62,8 +65,9 @@ and commit boundaries.
 Agents with `spawning: false` are leaves. The three orchestrators may launch
 bounded children:
 
-- `planner` applies the global delegation rule to substantial independent
-  investigations, reuses current evidence, and keeps small checks local.
+- `planner` applies the `subagent` tool's delegation guidance to substantial
+  independent investigations, reuses current evidence, and keeps small checks
+  local.
 - `context-builder` coordinates independent scouts and researchers.
 - `code-quality` may use scouts during analysis and workers after checklist
   approval.
@@ -141,10 +145,13 @@ When `PI_SESSION_FILE` is available, coordinator prompts derive the adjacent
 3. Select the minimum tools needed for that role.
 4. Load a skill only when it owns a distinct procedure not repeated in the
    agent body.
-5. Pin a `claude-bridge` model according to the role and set an explicit
+5. Set `available-skills` to the skills the role loads on demand, or to `none`.
+   The child's system prompt then lists only those skills, the `skills` entries,
+   and project skills. Omit the field to list every skill.
+6. Pin a `claude-bridge` model according to the role and set an explicit
    thinking level.
-6. Enable spawning only for an agent that performs substantive orchestration.
-7. Run `npm test`.
+7. Enable spawning only for an agent that performs substantive orchestration.
+8. Run `npm test`.
 
 Update the inventory above when adding or removing an agent. If a prompt
 references the agent, verify the command still assigns ownership, approval, and

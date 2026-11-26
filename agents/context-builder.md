@@ -5,6 +5,7 @@ model: claude-bridge/claude-sonnet-5-5
 thinking: medium
 tools: read, bash, write, subagent, subagent_done, subagent_wait
 spawning: true
+disable-model-invocation: true
 interactive: false
 session-mode: lineage-only
 system-prompt: append

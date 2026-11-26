@@ -6,6 +6,7 @@ skills: performance-optimization
 model: claude-bridge/claude-sonnet-5-5
 thinking: high
 spawning: false
+disable-model-invocation: true
 auto-exit: true
 system-prompt: append
 source: https://github.com/addyosmani/agent-skills

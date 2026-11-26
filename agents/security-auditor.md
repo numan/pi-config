@@ -6,6 +6,7 @@ skills: security-and-hardening
 model: claude-bridge/claude-opus-5-5
 thinking: high
 spawning: false
+disable-model-invocation: true
 auto-exit: true
 system-prompt: append
 source: https://github.com/addyosmani/agent-skills

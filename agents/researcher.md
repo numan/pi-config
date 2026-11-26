@@ -5,6 +5,7 @@ tools: read, bash, write, web_search, source_check, fetch_content, get_search_co
 model: claude-bridge/claude-sonnet-5-5
 thinking: high
 spawning: false
+disable-model-invocation: true
 auto-exit: true
 system-prompt: append
 ---
